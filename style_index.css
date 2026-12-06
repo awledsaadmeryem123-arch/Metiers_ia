@@ -1,0 +1,449 @@
+/* ============================================================
+style_index.css : page principale (index.html)
+Palette : #0f3d56 (bleu profond) / #2bb3d4 (cyan) / #f28c38 (orange)
+   ============================================================ */
+
+/* ---------- Police (@font-face) ---------- */
+@font-face {
+    font-family: 'Montserrat';
+    src: url('police/Montserrat-VariableFont_wght.ttf');
+}
+
+/* ---------- Sélecteur universel ---------- */
+* {
+    margin: 0;
+    padding: 0;
+}
+
+/* ---------- Sélecteur d'élément ---------- */
+body {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    background-color: #eef6f9;
+    color: #222222;
+}
+
+/* ---------- Pseudo-élément ::selection ---------- */
+::selection {
+    background-color: #2bb3d4;
+    color: #0a2433;
+}
+
+/* ============================================================
+   HEADER (flexbox)
+   ============================================================ */
+header {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 280px;
+    padding: 20px;
+    text-align: center;
+    background-color: #0f3d56;
+    overflow: hidden;
+}
+
+/* image de fond de la bannière */
+header .image-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.35;
+    z-index: 0;
+}
+
+/* logo : :not() pour exclure l'image de fond */
+header img:not(.image-header) {
+    position: relative;
+    z-index: 1;
+    border-radius: 50%;
+    border: 3px solid #2bb3d4;
+    box-shadow: 0 0 15px rgba(43, 179, 212, 0.8);
+    animation: flotter 3s infinite ease-in-out;
+}
+
+header h1 {
+    position: relative;
+    z-index: 1;
+    margin-top: 15px;
+    font-size: 2.2rem;
+    color: white;
+    text-shadow: 2px 2px 8px #000000;
+}
+
+header .slogan {
+    position: relative;
+    z-index: 1;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: #d6f0f7;
+    text-shadow: 1px 1px 4px #000000;
+}
+
+/* pseudo-éléments ::before et ::after */
+header .slogan::before {
+    content: "★ ";
+}
+
+header .slogan::after {
+    content: " ★";
+}
+
+/* ============================================================
+   NAV (flexbox)
+   ============================================================ */
+nav {
+    background-color: #2bb3d4;
+}
+
+nav ul {
+    display: flex;
+    justify-content: space-around;
+    list-style-type: none;
+}
+
+nav li {
+    flex: 1;
+    text-align: center;
+}
+
+/* sélecteur adjacent  li + li */
+nav li + li {
+    border-left: 2px solid #0f3d56;
+}
+
+nav a {
+    display: block;
+    padding: 14px;
+    color: #0a2433;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* pseudo-classes de liens (ordre : link, visited, hover, active) */
+nav a:link {
+    color: #0a2433;
+}
+
+nav a:visited {
+    color: #0a2433;
+}
+
+nav a:hover {
+    background-color: #0f3d56;
+    color: #2bb3d4;
+}
+
+nav a:active {
+    color: white;
+}
+
+/* ============================================================
+   MAIN
+   ============================================================ */
+main {
+    display: flex;
+    flex-direction: column;
+    width: 90%;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+/* sélecteur enfant direct  main > section */
+main > section {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    animation: apparition 1s ease-out;
+}
+
+/* sélecteurs #id */
+#introduction {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+#categories {
+    display: flex;
+    flex-direction: column;
+}
+
+/* sélecteur enfant  #introduction > article */
+#introduction > article {
+    flex: 2;
+    padding-right: 25px;
+}
+
+/* aside (citation) */
+#introduction aside {
+    flex: 1;
+    padding: 20px;
+    background-color: rgba(43, 179, 212, 0.2);
+    border-left: 5px solid #2bb3d4;
+    border-radius: 8px;
+}
+
+blockquote {
+    font-style: italic;
+    font-size: 1.2rem;
+    color: #0f3d56;
+}
+
+blockquote::before {
+    content: "« ";
+    font-size: xx-large;
+    color: #2bb3d4;
+}
+
+blockquote::after {
+    content: " »";
+    font-size: xx-large;
+    color: #2bb3d4;
+}
+
+/* ---------- Titres et paragraphes ---------- */
+h2 {
+    margin-bottom: 15px;
+    padding-bottom: 8px;
+    color: #0f3d56;
+    border-bottom: 3px solid #2bb3d4;
+}
+
+p {
+    margin-bottom: 12px;
+    text-align: justify;
+}
+
+/* pseudo-éléments ::first-letter et ::first-line */
+article > p:first-of-type::first-letter {
+    font-size: xx-large;
+    color: #2bb3d4;
+}
+
+article > p:first-of-type::first-line {
+    font-variant: small-caps;
+}
+
+strong {
+    color: #c2571a;
+}
+
+mark {
+    background-color: #f28c38;
+    color: #0a2433;
+    padding: 0 4px;
+}
+
+/* ---------- Liste ---------- */
+#introduction ul {
+    list-style-type: square;
+    margin-left: 25px;
+    margin-bottom: 12px;
+}
+
+/* pseudo-classes structurelles */
+#introduction li:nth-child(odd) {
+    color: #0f3d56;
+    font-weight: bold;
+}
+
+#introduction li:nth-child(even) {
+    color: #b5541a;
+}
+
+#introduction li:first-child {
+    font-size: 18px;
+}
+
+/* ---------- Tableau ---------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+caption {
+    padding: 10px;
+    font-style: italic;
+    color: #555555;
+}
+
+th,
+td {
+    padding: 12px;
+    border: 1px solid #cccccc;
+    text-align: left;
+}
+
+thead th {
+    background-color: #0f3d56;
+    color: white;
+}
+
+tbody tr:nth-child(odd) {
+    background-color: #eef6f9;
+}
+
+tbody tr:hover {
+    background-color: #d6f0f7;
+}
+
+td:last-child {
+    font-style: italic;
+}
+
+/* sélecteur d'attribut : liens .html DU TABLEAU uniquement
+   (pour ne pas modifier les liens du menu) */
+table a[href$=".html"] {
+    color: #0f3d56;
+    font-weight: bold;
+    text-decoration: none;
+    border-bottom: 2px dotted #2bb3d4;
+    transition: color 0.3s;
+}
+
+table a[href$=".html"]:hover {
+    color: #c2571a;
+}
+
+/* ============================================================
+   FOOTER (flexbox)
+   ============================================================ */
+footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    background-color: #0f3d56;
+    color: white;
+}
+
+footer ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    list-style-type: none;
+    margin-top: 10px;
+}
+
+footer li {
+    margin: 0 15px;
+}
+
+/* sélecteurs d'attributs : href commence par "https", target="_blank" */
+footer a[href^="https"] {
+    color: #d6f0f7;
+    text-decoration: none;
+}
+
+footer a[target="_blank"]::after {
+    content: " ↗";
+}
+
+footer a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+footer p:last-child {
+    margin-top: 12px;
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+/* ============================================================
+   ANIMATIONS (keyframes)
+   ============================================================ */
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes flotter {
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/* ============================================================
+   RESPONSIVE (media queries)
+   ============================================================ */
+@media (max-width: 768px) {
+    header {
+        min-height: 220px;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    nav ul {
+        flex-direction: column;
+    }
+
+    nav li + li {
+        border-left: none;
+        border-top: 2px solid #0f3d56;
+    }
+
+    #introduction {
+        flex-direction: column;
+    }
+
+    #introduction > article {
+        padding-right: 0;
+        margin-bottom: 20px;
+    }
+
+    th,
+    td {
+        padding: 8px;
+        font-size: 14px;
+    }
+
+    footer ul {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+@media (min-width: 1200px) {
+    body {
+        font-size: 18px;
+    }
+
+    main {
+        max-width: 1200px;
+    }
+}
+/* ===== BOOTSTRAP : fenêtre modale ===== */
+footer .btn { margin-top: 15px; }
+.modal-content { color: #222222; border-radius: 12px; }
+.modal-header { color: white; background-color: #0f3d56; border-bottom: 3px solid #2bb3d4; }
+.modal-header .btn-close { filter: invert(1); }
+.modal-title { font-size: 1.25rem; }
+.modal-body p { text-align: left; }
+.modal-body ul { margin-left: 22px; }
+.modal-body li { margin-bottom: 8px; }
+.modal-body a { color: #0f3d56; }
+.modal-body a:hover { color: #c2571a; }

@@ -1,0 +1,438 @@
+
+/* ---------- Police (@font-face) ---------- */
+@font-face {
+    font-family: 'Montserrat';
+    src: url('police/Montserrat-VariableFont_wght.ttf');
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    background-color: #0a2433;
+    color: #222222;
+}
+
+::selection {
+    background-color: #2bb3d4;
+    color: #0a2433;
+}
+
+/* ============================================================
+   HEADER (flexbox)
+   ============================================================ */
+header {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 280px;
+    padding: 20px;
+    text-align: center;
+    background-color: #0f3d56;
+    overflow: hidden;
+}
+
+/* image de fond de la bannière */
+header .image-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.35;
+    z-index: 0;
+}
+
+/* logo : :not() pour exclure l'image de fond */
+header img:not(.image-header) {
+    position: relative;
+    z-index: 1;
+    border-radius: 50%;
+    border: 3px solid #2bb3d4;
+    box-shadow: 0 0 15px rgba(43, 179, 212, 0.8);
+    animation: flotter 3s infinite ease-in-out;
+}
+
+header h1 {
+    position: relative;
+    z-index: 1;
+    margin-top: 15px;
+    font-size: 2.2rem;
+    color: white;
+    text-shadow: 2px 2px 8px #000000;
+}
+
+header .slogan {
+    position: relative;
+    z-index: 1;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: #d6f0f7;
+    text-shadow: 1px 1px 4px #000000;
+}
+
+header .slogan::before {
+    content: "« ";
+}
+
+header .slogan::after {
+    content: " »";
+}
+
+/* ============================================================
+   NAV (flexbox)
+   ============================================================ */
+nav {
+    background-color: #2bb3d4;
+}
+
+nav ul {
+    display: flex;
+    justify-content: space-around;
+    list-style-type: none;
+}
+
+nav li {
+    flex: 1;
+    text-align: center;
+}
+
+nav li + li {
+    border-left: 2px solid #0f3d56;
+}
+
+nav a {
+    display: block;
+    padding: 14px;
+    color: #0a2433;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+nav a:link {
+    color: #0a2433;
+}
+
+nav a:visited {
+    color: #0a2433;
+}
+
+nav a:hover {
+    background-color: #0f3d56;
+    color: #2bb3d4;
+}
+
+nav a:active {
+    color: white;
+}
+
+/* le premier lien (Accueil) est mis en valeur */
+nav li:first-child a {
+    text-transform: uppercase;
+}
+
+/* ============================================================
+   MAIN : colonne + aside (flexbox)
+   ============================================================ */
+main {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 92%;
+    max-width: 1300px;
+    margin: 30px auto;
+}
+
+.colonne {
+    flex: 3;
+    margin-right: 25px;
+}
+
+/* ---------- Sections ---------- */
+.bloc {
+    display: flex;
+    flex-direction: column;
+    padding: 22px;
+    margin-bottom: 25px;
+    background-color: white;
+    border-left: 6px solid #2bb3d4;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    animation: apparition 1s ease-out;
+    transition: background-color 0.4s, box-shadow 0.4s;
+}
+
+/* pseudo-classe :target : section atteinte via le menu */
+.bloc:target {
+    background-color: #e8f7fb;
+    box-shadow: 0 0 14px #2bb3d4;
+}
+
+.bloc h2 {
+    margin-bottom: 15px;
+    padding-bottom: 8px;
+    color: #0f3d56;
+    border-bottom: 3px solid #2bb3d4;
+}
+
+.bloc h2::before {
+    content: "▶ ";
+    color: #2bb3d4;
+}
+
+/* ---------- Articles ---------- */
+.bloc > article {
+    padding: 12px;
+    border-bottom: 1px dashed #cccccc;
+}
+
+.bloc > article:last-child {
+    border-bottom: none;
+}
+
+article h3 {
+    margin-bottom: 8px;
+    color: #b5541a;
+}
+
+p {
+    margin-bottom: 10px;
+    text-align: justify;
+}
+
+article p:first-of-type::first-letter {
+    font-size: xx-large;
+    color: #2bb3d4;
+}
+
+article p:first-of-type::first-line {
+    font-variant: small-caps;
+}
+
+strong {
+    color: #c2571a;
+}
+
+mark {
+    background-color: #f28c38;
+    color: #0a2433;
+    padding: 0 4px;
+}
+
+/* ---------- Liste de description ---------- */
+dt {
+    margin-top: 14px;
+    padding: 6px 10px;
+    font-weight: bold;
+    color: #0f3d56;
+    background-color: #d6f0f7;
+    border-radius: 6px;
+}
+
+dt::before {
+    content: "◆ ";
+    color: #2bb3d4;
+}
+
+/* sélecteur adjacent  dt + dd */
+dt + dd {
+    margin-left: 10px;
+    padding: 8px 10px 8px 25px;
+    border-left: 3px solid #2bb3d4;
+}
+
+/* ---------- Liste de compétences ---------- */
+.bloc ul {
+    margin-left: 25px;
+    list-style-type: circle;
+}
+
+/* sélecteur de frères généraux  p ~ ul */
+.bloc p ~ ul {
+    padding: 12px 12px 12px 30px;
+    margin-left: 0;
+    background-color: #eef8fb;
+    border-radius: 8px;
+}
+
+.bloc li {
+    margin-bottom: 6px;
+    transition: margin-left 0.3s, color 0.3s;
+}
+
+.bloc li:hover {
+    margin-left: 10px;
+    color: #c2571a;
+}
+
+.bloc li:nth-child(odd) {
+    font-weight: bold;
+}
+
+.bloc li:last-child {
+    margin-bottom: 0;
+}
+
+/* ============================================================
+   ASIDE (vidéo YouTube)
+   ============================================================ */
+aside {
+    flex: 1;
+    position: sticky;
+    top: 15px;
+    padding: 20px;
+    color: white;
+    background-color: #0f3d56;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+aside h2 {
+    margin-bottom: 10px;
+    color: #d6f0f7;
+}
+
+aside iframe {
+    width: 100%;
+    height: 220px;
+    border: 3px solid #2bb3d4;
+    border-radius: 8px;
+    transition: transform 0.4s;
+}
+
+aside iframe:hover {
+    transform: scale(1.04);
+}
+
+/* ============================================================
+   FOOTER (flexbox)
+   ============================================================ */
+footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    color: white;
+    background-color: #0f3d56;
+}
+
+footer ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    list-style-type: none;
+    margin-top: 10px;
+}
+
+footer li {
+    margin: 0 15px;
+}
+
+footer a[href^="https"] {
+    color: #d6f0f7;
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+footer p:last-child {
+    margin-top: 12px;
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes flotter {
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 800px) {
+    header {
+        min-height: 220px;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    nav ul {
+        flex-direction: column;
+    }
+
+    nav li + li {
+        border-left: none;
+        border-top: 2px solid #0f3d56;
+    }
+
+    main {
+        flex-direction: column;
+    }
+
+    .colonne {
+        margin-right: 0;
+        width: 100%;
+    }
+
+    aside {
+        position: static;
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    footer ul {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+@media (min-width: 1200px) {
+    body {
+        font-size: 18px;
+    }
+}
+/* ===== BOOTSTRAP : fenêtre modale ===== */
+footer .btn { margin-top: 15px; }
+.modal-content { color: #222222; border-radius: 12px; }
+.modal-header { color: white; background-color: #0f3d56; border-bottom: 3px solid #2bb3d4; }
+.modal-header .btn-close { filter: invert(1); }
+.modal-title { font-size: 1.25rem; }
+.modal-body p { text-align: left; }
+.modal-body ul { margin-left: 22px; }
+.modal-body li { margin-bottom: 8px; }
+.modal-body a { color: #0f3d56; }
+.modal-body a:hover { color: #c2571a; }
